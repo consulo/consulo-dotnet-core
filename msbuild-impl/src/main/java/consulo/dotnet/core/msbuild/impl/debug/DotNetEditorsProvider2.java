@@ -71,7 +71,7 @@ public class DotNetEditorsProvider2 extends XDebuggerEditorsProviderBase {
 
         DotNetDebuggerProvider debuggerProvider = context == null ? null : DotNetDebuggerProviders.findByPsiFile(context.getContainingFile());
         if (debuggerProvider == null) {
-            debuggerProvider = DotNetDebuggerProvider.getProvider(myLanguageFileType.getLanguage());
+            debuggerProvider = DotNetDebuggerProvider.getProvider(myLanguageFileType.getLanguage().getID());
         }
 
         if (debuggerProvider == null) {
@@ -93,7 +93,8 @@ public class DotNetEditorsProvider2 extends XDebuggerEditorsProviderBase {
         if (provider == null) {
             return List.of(myLanguageFileType.getLanguage());
         }
-        return List.of(provider.getEditorLanguage());
+        Language language = Language.findLanguageByID(provider.getEditorLanguageId());
+        return language == null ? List.of(myLanguageFileType.getLanguage()) : List.of(language);
     }
 
     @Nonnull

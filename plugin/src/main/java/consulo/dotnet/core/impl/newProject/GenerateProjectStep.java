@@ -166,7 +166,7 @@ public class GenerateProjectStep implements DaemonStep
 					{
 						currentProjectViewPane.select(null, virtualFile, true);
 
-						FileEditorManager.getInstance(myProject).openFile(virtualFile, true);
+						FileEditorManager.getInstance(myProject).openFileAsync(virtualFile, true);
 						break;
 					}
 				}
